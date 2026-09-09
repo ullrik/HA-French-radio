@@ -115,16 +115,32 @@ Arrêt de la lecture
 ```
 alias: '[Google Home][Radio] Stop Radio on Media Player'
 sequence:
-  - data_template:
-      entity_id: |
-        media_player.{{ media }}
-    action: media_player.media_stop
-  - data_template:
-      entity_id: |
-        input_select.radio_station_google_home
+  - action: input_select.select_option
+    metadata: {}
+    target:
+      entity_id: input_select.radio_station_google_home
+    data:
       option: Aucune
-    action: input_select.select_option
 description: ''
+```
+### Automatisation
+Arrêt de la lecture sur arrêt Google Home
+```
+alias: '[Google Home][Radio] Stop Radio on Media Player (appel script)'
+description: ''
+triggers:
+  - trigger: media_player.turned_off
+    target:
+      entity_id: media_player.station_google_home
+    options:
+      behavior: each
+      for: '00:00:00'
+conditions: []
+actions:
+  - action: script.stop_radio
+    metadata: {}
+    data: {}
+mode: single
 ```
 
 ### Lovelace
